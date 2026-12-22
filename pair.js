@@ -1,28 +1,37 @@
+
 const express = require('express');
-const { default: makeWASocket, useMultiFileAuthState } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, Browsers } = require('@whiskeysockets/baileys');
 const fs = require('fs');
+const pino = require('pino');
 const app = express();
 app.use(express.static(__dirname));
 
 async function handlePair(req, res){
   let num = req.query.number;
   if(!num) return res.json({error:"number missing"});
+  num = num.replace(/[^0-9]/g, "");
   let dir = './session-'+num;
   if(fs.existsSync(dir)) fs.rmSync(dir,{recursive:true,force:true});
-  const { state, saveCreds } = await useMultiFileAuthState(dir);
-  const sock = makeWASocket({ auth: state, printQRInTerminal: false, browser: ["CHUUZA-MD","Chrome","1.0"] });
-  sock.ev.on('creds.update', saveCreds);
-  setTimeout(async () => {
-    try {
-      let code = await sock.requestPairingCode(num);
-      console.log("CHUUZA-MD Pair Code:", code);
-      res.json({ code: code });
-    } catch(e){ res.json({ error: "pair fail" }); }
-  }, 3000);
+  try{
+    const { state, saveCreds } = await useMultiFileAuthState(dir);
+    const sock = makeWASocket({ 
+      auth: state, 
+      printQRInTerminal: false, 
+      logger: pino({level: "silent"}),
+      browser: Browsers.macOS("Chrome")
+    });
+    sock.ev.on('creds.update', saveCreds);
+    await new Promise(r => setTimeout(r, 4000));
+    let code = await sock.requestPairingCode(num);
+    return res.json({ code: code });
+  }catch(e){ 
+    return res.json({ error: e.message }); 
+  }
 }
 
 app.get('/pair', handlePair);
 app.get('/api/pair', handlePair);
 app.get('/code', handlePair);
 
-app.listen(3000, ()=> console.log("CHUUZA-MD Pairing Running"));
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, ()=> console.log("CHUUZA-MD Running on "+PORT));

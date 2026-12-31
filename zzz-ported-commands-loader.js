@@ -176,6 +176,11 @@ function registerPortedFile(filePath, category) {
             filename: filePath,
         }, async (conn, mek, m, ctx) => {
             // Permission guards (best-effort translation)
+            // dev/ commands control the whole server (install, update, restart...).
+            // Every paired user is "owner" of their own session, so require OWNER_NUMBER.
+            if (category === 'dev' && !ctx.isDeploymentOwner) {
+                return ctx.reply('❌ Ye command sirf bot ke asal owner ke liye hai.');
+            }
             if (mod.ownerOnly && !ctx.isOwner) {
                 return ctx.reply('❌ This command is for the owner only.');
             }

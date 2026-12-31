@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08050a">
+<title>MAFIA-MD | Pair Code</title>
+<link rel="icon" href="/media/site-dp-small.jpg">
+<style>
+  :root{--pink:#ff1f8f;--gold:#ffcc4d;--line:rgba(255,204,77,.22)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#08050a;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 45% at 12% 8%,rgba(255,31,143,.32),transparent 70%),radial-gradient(55% 45% at 90% 95%,rgba(255,31,143,.22),transparent 70%),radial-gradient(40% 30% at 85% 15%,rgba(255,204,77,.12),transparent 70%)}
+  main{width:100%;max-width:920px;min-height:100vh;margin:0 auto;padding:28px 18px;display:grid;gap:26px;align-content:center;justify-items:center}
+  .hero{text-align:center;width:100%;max-width:380px}
+  .ring{width:min(230px,62vw);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;padding:4px;background:conic-gradient(var(--pink),var(--gold),var(--pink),var(--gold),var(--pink));box-shadow:0 0 45px rgba(255,31,143,.55)}
+  .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 31%;display:block}
+  h1{font-size:40px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff2c2,var(--gold) 55%,#b97f12);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 b{color:var(--pink);-webkit-text-fill-color:var(--pink)}
+  .tag{color:#cdbfd0;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+  .stats div{border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.03)}
+  .stats strong{display:block;font-size:19px;color:var(--gold)}
+  .stats span{font-size:11px;color:#a999ad}
+  .card{width:100%;max-width:380px;text-align:center;padding:24px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(22,12,24,.78);backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  h2{font-size:20px;margin-bottom:4px}
+  .hint{font-size:13px;color:#a999ad;margin-bottom:16px}
+  input,button{width:100%;padding:15px;border-radius:12px;font-size:16px;font-family:inherit}
+  input{background:#0d080f;border:1px solid #3b2a40;color:#fff;text-align:center;letter-spacing:1px;margin-bottom:12px}
+  input:focus{outline:2px solid var(--pink);border-color:transparent}
+  button{border:0;background:linear-gradient(90deg,var(--pink),#c5108f);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(255,31,143,.35)}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  button:disabled{opacity:.6;cursor:default}
+  #msg{margin-top:14px;line-height:1.5;color:#d9ccdc;font-size:14px}
+  #msg:empty{margin:0}
+  #code{font-family:ui-monospace,Consolas,monospace;font-size:31px;font-weight:800;letter-spacing:4px;margin-top:18px;padding:16px 6px;border:2px dashed var(--gold);border-radius:14px;color:var(--gold);background:rgba(255,204,77,.07);overflow-wrap:anywhere}
+  #copy,#force{margin-top:12px;background:#2a1b2e;box-shadow:none}
+  #followBox{display:flex;gap:10px;align-items:center;text-align:left;margin-bottom:12px;color:#ccc;font-size:13px}
+  #follow{width:18px;height:18px;margin:0;flex:none;accent-color:var(--pink)}
+  ol{list-style:none;text-align:left;margin-top:20px;border-top:1px solid #33223a;padding-top:14px;counter-reset:s;font-size:13px;color:#c6b7ca}
+  li{counter-increment:s;display:flex;gap:10px;align-items:center;margin-top:9px}
+  li::before{content:counter(s);width:23px;height:23px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700}
+  #channel{display:block;margin-top:18px;color:var(--gold);font-size:14px;font-weight:700;text-decoration:none}
+  footer{grid-column:1/-1;font-size:12px;color:#8d7d92;text-align:center}
+  @media(min-width:760px){main{grid-template-columns:1fr 1fr;column-gap:56px;align-items:center}.ring{width:310px}}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="ring"><img src="/media/site-dp.jpg" alt="MAFIA X MD"></div>
+    <h1>MAFIA <b>X</b> MD</h1>
+    <p class="tag">WhatsApp MD Bot</p>
+    <div class="stats">
+      <div><strong id="sCmd">–</strong><span>Commands</span></div>
+      <div><strong id="sUsers">–</strong><span>Online bots</span></div>
+      <div><strong>24/7</strong><span>Active</span></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Apna number link karein</h2>
+    <p class="hint">Country code ke sath, + ke baghair</p>
+    <form id="form" novalidate>
+      <input id="num" type="tel" inputmode="numeric" maxlength="15" placeholder="923001234567" aria-label="WhatsApp number with country code">
+      <label id="followBox" hidden><input id="follow" type="checkbox"><span id="followText"></span></label>
+      <button id="gen" type="submit">Get Pair Code</button>
+    </form>
+    <div aria-live="polite">
+      <div id="code" hidden></div>
+      <p id="msg"></p>
+      <button id="copy" type="button" hidden>Copy Code</button>
+      <button id="force" type="button" hidden>Get New Code</button>
+    </div>
+    <ol>
+      <li>Number likh kar code hasil karein</li>
+      <li>WhatsApp &gt; Linked devices &gt; Link a device</li>
+      <li>"Link with phone number" par code dalein</li>
+    </ol>
+    <a id="channel" target="_blank" rel="noopener" hidden>Hamara WhatsApp channel</a>
+  </section>
+  <footer>Powered by ♡𝘔𝘢𝘧𝘪𝘢-𝘏𝘢𝘤𝘬𝘦𝘳-𝘔𝘥-⁴²⁴</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let last = '';
+function show(msg, code, force) {
+  $('msg').textContent = msg;
+  $('code').textContent = code || '';
+  $('code').hidden = $('copy').hidden = !code;
+  $('force').hidden = !force;
+}
+async function getJSON(url) { return (await fetch(url)).json(); }
+function handle(d) {
+  if (d.code) show('WhatsApp > Linked devices > Link a device > Link with phone number, then enter this code.', d.code);
+  else if (d.status === 'reconnecting') show('This number is already linked and is reconnecting.', '', true);
+  else if (d.status === 'already_connected') show('This number is already connected.', '', true);
+  else if (d.status === 'connection_in_progress') show('Pairing is already running. Wait a moment and try again.');
+  else show(d.error || d.message || 'Could not get a code. Try again.');
+}
+async function run(task) {
+  $('gen').disabled = $('force').disabled = true;
+  show('Please wait...');
+  try { await task(); }
+  catch (e) { show(e.message || 'Server not reachable. Try again.'); }
+  $('gen').disabled = $('force').disabled = false;
+}
+const codeUrl = () => '/code?number=' + last + ($('follow').checked ? '&follow=1' : '');
+getJSON('/api/follow-channels').then(d => {
+  if (!d.count) return;
+  $('followText').textContent = `Follow the owner's WhatsApp channels (${d.count}) from my number (optional)`;
+  $('followBox').hidden = false;
+}).catch(() => {});
+$('num').oninput = () => $('num').value = $('num').value.replace(/\D/g, '');
+$('form').onsubmit = e => {
+  e.preventDefault();
+  last = $('num').value;
+  if (last.length < 10) return show('Enter your number with country code.');
+  run(async () => handle(await getJSON(codeUrl())));
+};
+$('force').onclick = () => run(async () => {
+  const pw = prompt('Admin password');
+  if (!pw) throw new Error('Admin password required to reset a session.');
+  const d = await getJSON('/disconnect?number=' + last + '&code=' + encodeURIComponent(pw));
+  if (d.status !== 'success') throw new Error(d.message || d.error || 'Could not reset the session.');
+  await new Promise(r => setTimeout(r, 1500));
+  handle(await getJSON(codeUrl()));
+});
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; }
+  catch (e) { $('copy').textContent = 'Select the code to copy'; }
+  setTimeout(() => $('copy').textContent = 'Copy Code', 2000);
+};
+getJSON('/api/commands').then(d => { if (d.total) $('sCmd').textContent = d.total; }).catch(() => {});
+getJSON('/api/info').then(d => {
+  $('sUsers').textContent = d.activeSessions;
+  if (/^https:\/\//.test(d.channel || '')) { $('channel').href = d.channel; $('channel').hidden = false; }
+}).catch(() => {});
+</script>
+</body>
+</html>
